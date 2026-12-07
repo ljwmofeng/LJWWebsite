@@ -550,10 +550,10 @@ const UI = {
       errName:'请填写你的名字。', errMail:'请填写有效的邮箱地址。', errMsg:'请简单描述你的项目。',
       sent:n=>`谢谢你，${n}！此表单为演示版本，尚未接入邮箱——请直接发送邮件至 liaojiawei321@163.com，我会尽快回复。`},
 };
-// 语言：手动选过的（localStorage）优先；否则按浏览器语言，中文（zh-*）显示中文，其它显示英文
+// 语言：手动选过的（localStorage 'ljw-lang-pick'，只在手动点切换时写入；旧键 'ljw-lang' 每次加载都会写入英文，已弃用）优先；否则按浏览器语言，中文（zh-*）显示中文，其它显示英文
 let LANG = 'en';
 let LANG_SAVED = false;
-try { const s = localStorage.getItem('ljw-lang'); if (s === 'zh' || s === 'en') { LANG = s; LANG_SAVED = true; } } catch (e) {}
+try { const s = localStorage.getItem('ljw-lang-pick'); if (s === 'zh' || s === 'en') { LANG = s; LANG_SAVED = true; } } catch (e) {}
 if (!LANG_SAVED) {
   try {
     const langs = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || navigator.userLanguage || ''];
@@ -622,7 +622,7 @@ function applyLang(lang, save = true) {
   setCvMail();
   proximity.collect();
   requestAnimationFrame(() => { fitFooter(); window.ScrollTrigger && ScrollTrigger.refresh(); });
-  if (save) { try { localStorage.setItem('ljw-lang', lang); } catch (e) {} }
+  if (save) { try { localStorage.setItem('ljw-lang-pick', lang); } catch (e) {} }
 }
 
 /* ---------------------------------------------------------

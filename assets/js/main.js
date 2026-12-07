@@ -550,8 +550,16 @@ const UI = {
       errName:'请填写你的名字。', errMail:'请填写有效的邮箱地址。', errMsg:'请简单描述你的项目。',
       sent:n=>`谢谢你，${n}！此表单为演示版本，尚未接入邮箱——请直接发送邮件至 liaojiawei321@163.com，我会尽快回复。`},
 };
+// 语言：手动选过的（localStorage）优先；否则按浏览器语言，中文（zh-*）显示中文，其它显示英文
 let LANG = 'en';
-try { const s = localStorage.getItem('ljw-lang'); if (s === 'zh' || s === 'en') LANG = s; } catch (e) {}
+let LANG_SAVED = false;
+try { const s = localStorage.getItem('ljw-lang'); if (s === 'zh' || s === 'en') { LANG = s; LANG_SAVED = true; } } catch (e) {}
+if (!LANG_SAVED) {
+  try {
+    const langs = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || navigator.userLanguage || ''];
+    if (/^zh\b/i.test(String(langs[0] || ''))) LANG = 'zh';
+  } catch (e) {}
+}
 
 /* ---------------------------------------------------------
    Split text
@@ -598,7 +606,7 @@ function splitEl(el) {
 const i18nEls = $$('[data-i18n]');
 i18nEls.forEach(el => { el._en = el.innerHTML; });
 function t(o) { return typeof o === 'object' ? (o[LANG] || o.en) : o; }
-function applyLang(lang) {
+function applyLang(lang, save = true) {
   LANG = lang;
   root.lang = lang === 'zh' ? 'zh' : 'en';
   i18nEls.forEach(el => {
@@ -614,7 +622,7 @@ function applyLang(lang) {
   setCvMail();
   proximity.collect();
   requestAnimationFrame(() => { fitFooter(); window.ScrollTrigger && ScrollTrigger.refresh(); });
-  try { localStorage.setItem('ljw-lang', lang); } catch (e) {}
+  if (save) { try { localStorage.setItem('ljw-lang', lang); } catch (e) {} }
 }
 
 /* ---------------------------------------------------------
@@ -1963,6 +1971,6 @@ $('.copy').addEventListener('click', async e => {
   setTimeout(() => { b.textContent = UI[LANG].copy; b.classList.remove('done'); }, 1800);
 });
 
-applyLang(LANG);
+applyLang(LANG, false); // 自动判断的结果不写入记忆，只有手动点切换才记住
 addEventListener('load', () => { fitFooter(); ScrollTrigger.refresh(); });
 })();

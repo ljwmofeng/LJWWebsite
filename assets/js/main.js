@@ -500,7 +500,7 @@ const ZH = {
   'pl.loading':'正在加载体验',
   'nav.work':'作品','nav.about':'关于','nav.exp':'经历','nav.contact':'联系','nav.city':'深圳','nav.talk':'联系我',
   'hero.avail':'求职中 · 深圳 / 东莞 / 广州','hero.role':'资深 UI/UX 设计师 · 10 年全链路设计',
-  'hero.l1':'十年，','hero.l2':'让每一个界面','hero.l3':'都拥有<em>生命力。</em>',
+  'hero.l1':'以专业','hero.l2':'构建体验，','hero.l3':'探索设计<em>新边界。</em>',
   'hero.sub':'廖佳威，资深 UI/UX 设计师，10 年全链路设计经验，项目涵盖 AI 算力平台、金融交易、智能零售、医疗管理、政企平台与 Web3。',
   'hero.cta':'浏览精选作品','hero.hold':'长按<br>点燃','hero.scroll':'向下滚动探索',
   'mq.1':'界面设计','mq.2':'体验策略','mq.3':'设计系统','mq.4':'动效设计','mq.5':'原型设计','mq.6':'三维视觉',
@@ -1554,6 +1554,18 @@ const lab = (() => {
   // LAB_FIRST = the piece that sits at the left of each row on the first screen
   const LAB_FIRST = ['v2-09', 'v2-23'], LAB_FIRST_X = [.14, .05];
   const stage = $('.lab-stage'), canvas = $('#labCanvas'), lb = $('#labLb');
+  // 上线1：「视觉探索」图片墙预加载。这块离视口还有约 1.5 屏时，一次性预载所有作品图，并把已渲染的图改为立即加载，
+  // 避免倾斜/超宽的图片墙里上排因懒加载判定较晚而比下排慢出现。
+  if (stage && 'IntersectionObserver' in window) {
+    const labIO = new IntersectionObserver(es => {
+      if (!es.some(e => e.isIntersecting)) return;
+      labIO.disconnect();
+      $$('img', stage).forEach(img => { img.loading = 'eager'; });
+      $$('.lb-item img[data-src]').forEach(img => { img.src = img.dataset.src; img.removeAttribute('data-src'); });
+      LAB.forEach(L => { const im = new Image(); im.decoding = 'async'; im.src = `assets/lab/${L.id}.${L.ext || 'webp'}`; });
+    }, { rootMargin: '150% 0px 150% 0px' });
+    labIO.observe(stage);
+  }
   // counts follow the data; a stride coprime with the number of works keeps rows/columns free of near repeats
   $$('.work-count').forEach(e => e.textContent = `(${pad2(PROJECTS.length)})`);
   $$('.lab-count').forEach(e => e.textContent = `(${pad2(LAB.length)})`); $$('.lh-n').forEach(e => e.textContent = LAB.length);
@@ -1871,7 +1883,7 @@ void main(){
 
   // ---- viewer: a centred reel of large thumbnails (vertical / horizontal), wheel · buttons · keys · swipe ----
   const reel = $('.lb-reel', lb), info = $('.lb-info', lb);
-  reel.innerHTML = LAB.map((L, k) => `<figure class="lb-item" data-k="${k}"><img src="assets/lab/${L.id}.${L.ext || 'webp'}" alt="${t(L.t)}" draggable="false" decoding="async"></figure>`).join('');
+  reel.innerHTML = LAB.map((L, k) => `<figure class="lb-item" data-k="${k}"><img data-src="assets/lab/${L.id}.${L.ext || 'webp'}" alt="${t(L.t)}" draggable="false" decoding="async"></figure>`).join('');  // 上线1：大图浏览器是固定定位的浮层，懒加载也会在首屏就下载全部 32 张图；改为 data-src，接近视觉探索或打开浏览器时再填入
   const items = $$('.lb-item', reel), R = { pos: 0 };
   let cur = -1, mode = 'v', cool = 0, acc = 0, openTl = null;
   mode = 'h';   // horizontal by default; the choice is remembered once you switch
@@ -1909,6 +1921,7 @@ void main(){
     gsap.to(R, { pos: k, duration: REDUCED ? 0 : .9, ease: 'expo.out', overwrite: true, onUpdate: place });
   }
   function open(k) {
+    $$('img[data-src]', reel).forEach(img => { img.src = img.dataset.src; img.removeAttribute('data-src'); });
     cur = -1; R.pos = k; lb.classList.add('open'); lb.setAttribute('aria-hidden', 'false'); if (lenis) lenis.stop();
     setMode(mode); cur = k; fill(k);
     if (openTl) openTl.kill();

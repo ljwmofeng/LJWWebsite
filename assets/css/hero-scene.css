@@ -308,3 +308,11 @@ html[lang=zh] .hv3 .hero-title{font-weight:900}
    只在 index-v3.9.html 中加载。
    ========================================================= */
 
+
+/* 上线1：首屏背后大字 VISION（2026-12-08 并入，原试看页 hero-vision.css） */
+.hvision .v3-word{top:clamp(150px,25vh,9999px)}
+.hvision .v3-word span{font-size:clamp(7.5rem,21.5vw,44rem);letter-spacing:-.03em}
+@media (max-width:820px){
+  .hvision .v3-word{top:22vh}
+  .hvision .v3-word span{font-size:24.5vw}
+}

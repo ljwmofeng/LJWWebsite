@@ -14,7 +14,7 @@
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <meta name="theme-color" content="#0b0a09">
 <link rel="stylesheet" href="assets/css/main.css?v=2">
-<link rel="stylesheet" href="assets/css/hero-scene.css?v=1">
+<link rel="stylesheet" href="assets/css/hero-scene.css?v=2">
 </head>
 <body>
 <div class="bg-waves" aria-hidden="true"></div>
@@ -73,7 +73,7 @@
 <div class="fx-curtain" aria-hidden="true"><span class="fx-k mono"></span><span class="fx-t"></span></div>
 <main id="top">
 <!-- ===== HERO (V3 · 渐变背景 + 人物居中 + 大字夹层) ===== -->
-<section class="hero hv3 hv33 hv37 hv38 hv39" id="hero">
+<section class="hero hv3 hv33 hv37 hv38 hv39 hvision" id="hero">
   <!-- 三层结构：背景层 → 大字 → 人物层。两层媒体用同一套裁切，所以人物永远和背景对齐。
        换视频的两种做法：
        1) 简单：只把背景层换成视频（人物层删掉），大字会改为压在人物前面。
@@ -87,7 +87,7 @@
     <!-- V3.7：水晶球背景（React Bits · CrystalizedBall 的原生 JS 移植，见 crystalized-ball.js / hero-v3.7.js） -->
     <div class="v37-ball" data-depth=".25"></div>
     <div class="v3-haze"></div>
-    <div class="v3-word" data-depth=".6"><span>ALIVE</span></div>
+    <div class="v3-word" data-depth=".6"><span>VISION</span></div>
     <div class="v3-layer v3-fig" data-depth="1">
       <img class="hero-asset" src="assets/img/hero/v33-figure.webp?v=2" alt="" decoding="async">
       <!-- V3.3：抠出的线条人物（图2）。鼠标处以“全息透视镜”局部显影，见 hero-v3.3.js -->
@@ -111,9 +111,9 @@
       <div class="v3-copy">
         <span class="hero-index mono reveal-up">(01) — Selected work</span>
         <h1 class="hero-title" data-proximity>
-          <span class="line"><span class="split" data-split="chars" data-i18n="hero.l1">A decade of</span></span>
-          <span class="line"><span class="split" data-split="chars" data-i18n="hero.l2">making every</span></span>
-          <span class="line"><span class="split" data-split="chars" data-i18n="hero.l3">interface <em>alive.</em></span></span>
+          <span class="line"><span class="split" data-split="chars" data-i18n="hero.l1">Crafting experience</span></span>
+          <span class="line"><span class="split" data-split="chars" data-i18n="hero.l2">with expertise,</span></span>
+          <span class="line"><span class="split" data-split="chars" data-i18n="hero.l3">exploring the <em>edge of design.</em></span></span>
         </h1>
       </div>
       <div class="hero-scroll mono"><span class="sl"><i></i></span><span data-i18n="hero.scroll">Scroll to explore</span></div>
@@ -413,7 +413,7 @@
 <script src="assets/vendor/Flip.min.js"></script>
 <script src="assets/vendor/lenis.min.js"></script>
 
-<script src="assets/js/main.js?v=4"></script>
+<script src="assets/js/main.js?v=6"></script>
 <!-- V2：不再加载 WebGL 液态球（hero.js），改用轻量主视觉脚本（V3） -->
 <script src="assets/js/crystalized-ball.js?v=1"></script>
 <script src="assets/js/hero-scene.js?v=1"></script>

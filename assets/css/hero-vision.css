@@ -1,0 +1,9 @@
+/* 试看版（index-vision.html 专用）：背后大字 ALIVE → VISION
+   v2：字号比第一版放大（19.5vw → 21.5vw，上限放宽），位置改为跟随屏幕高度（去掉 240px 上限），
+   大屏/4K 下不会贴近光环顶部 */
+.hvision .v3-word{top:clamp(150px,25vh,9999px)}
+.hvision .v3-word span{font-size:clamp(7.5rem,21.5vw,44rem);letter-spacing:-.03em}
+@media (max-width:820px){
+  .hvision .v3-word{top:22vh}
+  .hvision .v3-word span{font-size:24.5vw}
+}

@@ -500,7 +500,7 @@ const ZH = {
   'pl.loading':'正在加载体验',
   'nav.work':'作品','nav.about':'关于','nav.exp':'经历','nav.contact':'联系','nav.city':'深圳','nav.talk':'联系我',
   'hero.avail':'求职中 · 深圳 / 东莞 / 广州','hero.role':'资深 UI/UX 设计师 · 10 年全链路设计',
-  'hero.l1':'让每一个','hero.l2':'界面都拥有','hero.l3':'<em>生命力。</em>',
+  'hero.l1':'十年，','hero.l2':'让每一个界面','hero.l3':'都拥有<em>生命力。</em>',
   'hero.sub':'廖佳威，资深 UI/UX 设计师，10 年全链路设计经验，项目涵盖 AI 算力平台、金融交易、智能零售、医疗管理、政企平台与 Web3。',
   'hero.cta':'浏览精选作品','hero.hold':'长按<br>点燃','hero.scroll':'向下滚动探索',
   'mq.1':'界面设计','mq.2':'体验策略','mq.3':'设计系统','mq.4':'动效设计','mq.5':'原型设计','mq.6':'三维视觉',
